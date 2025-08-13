@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ question.title }} <span>👍 {{ question.upvotes }}</span></h2>
+<p><em>Asked by {{ question.user }}</em></p>
+<p class="question-content">{{ question.content }}</p>
+
+<a href="{{ url_for('upvote_question', question_id=question._id) }}" class="btn-animate upvote-btn">Upvote Question 👍</a>
+
+<hr />
+
+<h3>Answers</h3>
+<ul class="answer-list">
+    {% for a in question.answers %}
+    <li class="answer-item animate-fade-in">
+        <p>{{ a.content }}</p>
+        <p><em>Answered by {{ a.user }}</em> <span>👍 {{ a.upvotes }}</span></p>
+
+        {% if question.best_answer and question.best_answer == a._id %}
+            <p class="best-answer">🏅 Best Answer</p>
+        {% else %}
+            <a href="{{ url_for('upvote_answer', question_id=question._id, answer_id=a._id) }}" class="btn-animate upvote-btn">Upvote Answer 👍</a>
+            <a href="{{ url_for('best_answer', question_id=question._id, answer_id=a._id) }}" class="btn-animate best-btn">Mark as Best 🏅</a>
+        {% endif %}
+    </li>
+    {% else %}
+    <p>No answers yet. Be the first to answer! 💡</p>
+    {% endfor %}
+</ul>
+
+<hr />
+
+<h3>Your Answer</h3>
+<form method="POST" class="form-animate">
+    <label>Your Name (optional):</label>
+    <input type="text" name="user" placeholder="Your name or nickname" />
+    <label>Answer:</label>
+    <textarea name="answer" rows="4" required></textarea>
+    <button type="submit" class="btn-animate">Submit Answer ✍️</button>
+</form>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Ask a Question 📝</h2>
+<form method="POST" class="form-animate">
+    <label>Your Name (optional):</label>
+    <input type="text" name="user" placeholder="Your name or nickname" />
+
+    <label>Question Title:</label>
+    <input type="text" name="title" placeholder="Short question title" required />
+
+    <label>Question Details:</label>
+    <textarea name="content" placeholder="Describe your question..." rows="5" required></textarea>
+
+    <button type="submit" class="btn-animate">Post Question 🚀</button>
+</form>
+{% endblock %}

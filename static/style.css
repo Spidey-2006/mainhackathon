@@ -1,0 +1,212 @@
+/* Reset and basics */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #e0f7fa, #fff8e1);
+    margin: 0;
+    padding: 0 20px;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background-color: #00796b;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: slideDown 0.8s ease forwards;
+}
+
+header h1 {
+    font-size: 1.8rem;
+}
+
+nav a {
+    color: #b2dfdb;
+    text-decoration: none;
+    margin-left: 15px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #ffffff;
+}
+
+main {
+    flex-grow: 1;
+    margin: 20px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 10px 0;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+/* Question List */
+.question-list {
+    list-style: none;
+    padding: 0;
+}
+
+.question-item {
+    background: #ffffffcc;
+    margin-bottom: 12px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    box-shadow: 1px 1px 8px #bbb;
+    transition: transform 0.3s ease;
+}
+
+.question-item:hover {
+    transform: scale(1.02);
+    background-color: #a7ffebcc;
+}
+
+.question-item a {
+    text-decoration: none;
+    color: #004d40;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.question-item span {
+    float: right;
+    font-size: 0.9rem;
+    color: #00796b;
+}
+
+/* Forms */
+form {
+    background: #ffffffcc;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 2px 2px 10px #bbb;
+    max-width: 600px;
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 8px 10px;
+    margin: 8px 0 15px 0;
+    border: 2px solid #00796b;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    border-color: #004d40;
+    outline: none;
+}
+
+label {
+    font-weight: 600;
+    color: #004d40;
+}
+
+/* Buttons */
+button.btn-animate,
+a.btn-animate {
+    background-color: #00796b;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    user-select: none;
+}
+
+button.btn-animate:hover,
+a.btn-animate:hover {
+    background-color: #004d40;
+    transform: scale(1.1);
+}
+
+/* Upvote button */
+.upvote-btn {
+    margin-right: 10px;
+}
+
+/* Best answer badge */
+.best-answer {
+    color: gold;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* Answer list */
+.answer-list {
+    list-style: none;
+    padding: 0;
+}
+
+.answer-item {
+    background: #f1f8e9cc;
+    margin-bottom: 15px;
+    padding: 12px 18px;
+    border-radius: 10px;
+    box-shadow: 1px 1px 6px #ccc;
+    position: relative;
+}
+
+.answer-item p {
+    margin: 0 0 6px 0;
+}
+
+.answer-item em {
+    font-size: 0.9rem;
+    color: #558b2f;
+}
+
+/* Animations */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 1s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Form animation */
+.form-animate {
+    animation: fadeInUp 0.8s ease forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
